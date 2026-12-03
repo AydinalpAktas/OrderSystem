@@ -1,0 +1,127 @@
+body {
+    font-family: Arial, sans-serif;
+}
+
+hr {
+    margin: 0;
+    border: 1px solid black;
+}
+
+/* Orders Table */
+/* ----------------------------------------- */
+.orders-table-container {
+    margin: 50px;
+}
+
+.orders-table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+.orders-table th {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.orders-table th,
+.orders-table td {
+    text-align: center;
+    vertical-align: top;
+    padding: 20px;
+}
+
+.orders-table td:nth-child(even),
+.orders-table th:nth-child(even) {
+    background-color: #f0f0f0;
+}
+
+.orders-table tr {
+    border-bottom: 1px solid black;
+}
+
+.status-cell a {
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.orders-table .status-color-Created {
+    color: #00457e;
+}
+
+.orders-table .status-color-Confirmed {
+    color: #ffc800;
+}
+
+.orders-table .status-color-Completed {
+    color: #00a100;
+}
+
+.orders-table .status-color-Cancelled {
+    color: #e36600;
+}
+
+.orders-table .status-color-Failed {
+    color: #d30000;
+}
+
+.order-list-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.order-list-btn:hover {
+    color: #00457e;
+}
+
+/* ----------------------------------------- */
+
+/* Order Items */
+/* ----------------------------------------- */
+.order-items-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-items {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+.order-items th {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.order-items td {
+    font-size: 16px;
+}
+
+.order-items-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.order-items-btn:hover {
+    color: #00457e;
+}
+
+/* ----------------------------------------- */

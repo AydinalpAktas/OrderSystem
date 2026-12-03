@@ -17,7 +17,7 @@ This project simulates an order system with the asynchronous order, payment, and
 - The project uses C# with framework .NET 8 Web API for backend.
 
 ## Installation & Usage:
-Run ``dotnet build`` in the OrderSystem folder after that run ``docker compose`` in the same directory.
+Run ``dotnet build`` in the OrderSystem folder after that run ``docker compose up -d`` in the same directory.
 
 ### Migrations
 Install dotnet tool for migration commands.
@@ -25,3 +25,5 @@ Install dotnet tool for migration commands.
 dotnet ef migrations add InitialCreate --project src/OrderSystem.Data --startup-project src/OrderSystem.Api
 dotnet ef database update --project src/OrderSystem.Data --startup-project src/OrderSystem.Api
 ```
+#### Note
+Do NOT open the html files by double clicking on them. Instead, serve them using a local server. You can use Live Server by Ritwick Dey extension in VS Code. Opening the files by double clicking on them will cause CORS errors.

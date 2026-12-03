@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Brief page description for search engines.">
+    <title>Order Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/favicon.ico">
+</head>
+
+<body>
+    <header>
+        <h1>Order Management System</h1>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="orders-table-container">
+            <button onclick="showOrders(this)" class="order-list-btn">> Orders</button>
+            <hr>
+            <table id="orders-table" class="orders-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Order Address</th>
+                        <th>Order Cost</th>
+                        <th>Order Date</th>
+                        <th>Order Status</th>
+                        <th>Order Items</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-body">
+                    <tr id="order" class="order">
+                        <td><span id="order-address"></span></td>
+                        <td><span id="order-cost"></span></td>
+                        <td><span id="order-date"></span></td>
+                        <td><span id="order-status"></span></td>
+                        <td><button onclick="showOrderItems(this)" class="order-items-btn">> Items</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="js/script.js" defer></script>
+</body>
+
+</html>
