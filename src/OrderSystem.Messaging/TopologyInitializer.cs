@@ -25,8 +25,8 @@ public class TopologyInitializer : IHostedService
         (Topology.OrderPaymentFailedQueue,    Topology.OrderExchange,   Topology.PaymentFailedKey),
         (Topology.StockPaymentFailedQueue,    Topology.OrderExchange,   Topology.PaymentFailedKey),
 
-        (Topology.PaymentRefundsQueue,        Topology.OrderExchange,   Topology.OrderCancelledKey),
-        (Topology.StockRestoresQueue,         Topology.OrderExchange,   Topology.OrderCancelledKey),
+        (Topology.PaymentOrderCancelledQueue, Topology.OrderExchange,   Topology.OrderCancelledKey),
+        (Topology.StockOrderCancelledQueue,   Topology.OrderExchange,   Topology.OrderCancelledKey),
 
         (Topology.ProductRenewedQueue,        Topology.ProductExchange, Topology.ProductRenewedKey)
     ];
