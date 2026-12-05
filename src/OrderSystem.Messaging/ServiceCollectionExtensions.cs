@@ -12,6 +12,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IMessagePublisher, MessagePublisher>();
 
         services.AddHostedService<TopologyInitializer>();
+        services.AddHostedService<StockOrderCreatedConsumer>();
         // TODO: Add consumers after implementing them
         return services;
     }

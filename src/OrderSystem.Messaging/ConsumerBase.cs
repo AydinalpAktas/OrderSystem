@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.AspNetCore.WebSockets;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -16,7 +17,7 @@ public abstract class ConsumerBase<TMessage> : BackgroundService
 
     protected abstract string QueueName { get; }
 
-    public ConsumerBase(RabbitMQConnection connection, IServiceScopeFactory scopeFactory, ILogger<RabbitMQConnection> logger)
+    public ConsumerBase(RabbitMQConnection connection, IServiceScopeFactory scopeFactory, ILogger logger)
     {
         _connection = connection;
         _scopeFactory = scopeFactory;

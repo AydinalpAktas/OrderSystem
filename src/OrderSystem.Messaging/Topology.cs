@@ -33,8 +33,8 @@ public static class Topology
     public const string OrderPaymentFailedQueue = "order.payment-failed";
     public const string StockPaymentFailedQueue = "stock.payment-failed";
 
-    public const string PaymentRefundsQueue = "payment.order-cancelled";
-    public const string StockRestoresQueue = "stock.order-cancelled";
+    public const string PaymentOrderCancelledQueue = "payment.order-cancelled";
+    public const string StockOrderCancelledQueue = "stock.order-cancelled";
     // -----------------------------------------------------------
 
     // Product Events

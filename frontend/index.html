@@ -7,6 +7,7 @@
     <meta name="description" content="Brief page description for search engines.">
     <title>Order Management System</title>
     <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/script.js"></script>
     <link rel="icon" href="images/favicon.ico">
 </head>
 
@@ -16,36 +17,101 @@
         <nav>
             <a href="index.html">Home</a>
         </nav>
+        <div id="user-info" style="display: none;">
+            <span id="user-display"></span>
+            <button id="logout-btn">Logout</button>
+        </div>
     </header>
 
     <main>
-        <div class="orders-table-container">
-            <button onclick="showOrders(this)" class="order-list-btn">> Orders</button>
-            <hr>
-            <table id="orders-table" class="orders-table" style="display: none;">
-                <thead>
-                    <tr>
-                        <th>Order Address</th>
-                        <th>Order Cost</th>
-                        <th>Order Date</th>
-                        <th>Order Status</th>
-                        <th>Order Items</th>
-                    </tr>
-                </thead>
-                <tbody id="orders-body">
-                    <tr id="order" class="order">
-                        <td><span id="order-address"></span></td>
-                        <td><span id="order-cost"></span></td>
-                        <td><span id="order-date"></span></td>
-                        <td><span id="order-status"></span></td>
-                        <td><button onclick="showOrderItems(this)" class="order-items-btn">> Items</button></td>
-                    </tr>
-                </tbody>
-            </table>
+        <!-- Auth Section -->
+        <div id="auth-section" class="auth-section">
+            <div class="auth-container">
+                <h2 id="auth-title">Login</h2>
+                <form id="auth-form">
+                    <div id="register-fields" style="display: none;">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" name="username">
+                    </div>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                    <button type="submit" id="auth-submit">Login</button>
+                </form>
+                <p>
+                    <span id="auth-switch-text">Don't have an account?</span>
+                    <button id="auth-switch-btn">Register</button>
+                </p>
+                <p id="auth-error" style="color: red; display: none;"></p>
+            </div>
+        </div>
+
+        <!-- Main App Section (hidden until logged in) -->
+        <div id="app-section" style="display: none;">
+            <div class="orders-table-container">
+                <button class="order-list-btn" id="show-order-list-btn">> Orders</button>
+                <hr>
+                <table id="orders-table" class="orders-table" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Order Address</th>
+                            <th>Order Cost</th>
+                            <th>Order Date</th>
+                            <th>Order Status</th>
+                            <th>Order Items</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-body"></tbody>
+                </table>
+            </div>
+
+            <div id="products-list" class="products-list">
+                <button id="show-product-list-btn" class="product-list-btn">> Products</button>
+                <hr>
+                <div id="products-controls" style="display: none;">
+                    <button id="create-order-btn" class="create-order-btn">Create Order</button>
+                </div>
+                <table id="products-table" class="products-table" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Select</th>
+                            <th>Product Name</th>
+                            <th>Product Price</th>
+                            <th>Stock</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Order Form Modal -->
+        <div id="order-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Create Order</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="create-order-form">
+                        <label for="order-address">Order Address:</label>
+                        <input type="text" id="order-address" name="order-address" required>
+                        <label for="order-credit-card">Credit Card Number:</label>
+                        <input type="text" id="order-credit-card" name="order-credit-card" required>
+                        <p>Order Cost: <span id="order-cost">0</span> ₺</p>
+                        <label>Order Items:</label>
+                        <ul id="order-items-list"></ul>
+                        <div class="modal-buttons">
+                            <button type="submit" id="confirm-order-btn" class="confirm-btn">Create Order</button>
+                            <button type="button" id="cancel-order-btn" class="cancel-btn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </main>
-
-    <script src="js/script.js" defer></script>
 </body>
 
 </html>
