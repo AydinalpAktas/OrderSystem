@@ -1,54 +1,55 @@
 namespace OrderSystem.Contracts;
 
+public record OrderItemMessage(int ProductId, int Amount);
 public record OrderCreated
 (
-    int messageId,
-    int userId,
-    int paymentId,
-    int orderId,
-    DateTime createdAt
-//List<OrderItem> items
+    Guid MessageId,
+    int UserId,
+    int PaymentId,
+    int OrderId,
+    DateTime CreatedAt,
+    List<OrderItemMessage> Items
 );
 
 public record OrderCancelled
 (
-    int messageId,
-    int orderId,
-    int paymentId
-//List<OrderItem> items
+    Guid MessageId,
+    int OrderId,
+    int PaymentId,
+    List<OrderItemMessage> Items
 );
 
 public record StockReserved
 (
-    int messageId,
-    int orderId
+    Guid MessageId,
+    int OrderId
 );
 
 public record StockFailed
 (
-    int messageId,
-    int orderId,
-    string reason
+    Guid MessageId,
+    int OrderId,
+    string Reason
 );
 
 public record PaymentConfirmed
 (
-    int messageId,
-    int orderId,
-    int paymentId
+    Guid MessageId,
+    int OrderId,
+    int PaymentId
 );
 
 public record PaymentFailed
 (
-    int messageId,
-    int paymentId,
-    int orderId,
-    string reason
+    Guid MessageId,
+    int PaymentId,
+    int OrderId,
+    string Reason
 );
 
 public record ProductRenewed
 (
-    int messageId,
-    int productId,
-    int amount
+    Guid MessageId,
+    int ProductId,
+    int Amount
 );

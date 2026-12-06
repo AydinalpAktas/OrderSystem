@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using OrderSystem.Contracts;
 
 namespace OrderSystem.Data.Models;
 
@@ -22,6 +23,8 @@ public partial class Order
     public int PaymentId { get; set; }
 
     public int UserId { get; set; }
+
+    public OrderStatus Status { get; set; } = OrderStatus.Created;
 
     public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
 

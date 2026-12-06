@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using OrderSystem.Messaging.BackgroundServices;
 
 namespace OrderSystem.Messaging;
 
