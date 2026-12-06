@@ -1,12 +1,11 @@
 using System.Text.Json;
-using Microsoft.AspNetCore.WebSockets;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 
-namespace OrderSystem.Messaging;
+namespace OrderSystem.Messaging.BackgroundServices;
 
 // Base that handles the common logic for all consumers
 public abstract class ConsumerBase<TMessage> : BackgroundService
