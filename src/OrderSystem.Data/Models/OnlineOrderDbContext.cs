@@ -55,6 +55,10 @@ public partial class OnlineOrderDbContext : DbContext
                 .HasColumnType("decimal(10, 2)")
                 .HasColumnName("totalCost");
             entity.Property(e => e.UserId).HasColumnName("userId");
+            entity.Property(e => e.Status)
+                .HasColumnName("Status")
+                .HasMaxLength(20)
+                .HasConversion(v => OrderStatusToString(v), v => StringToOrderStatus(v));
 
             entity.HasOne(d => d.Payment).WithOne(p => p.Order)
                 .HasForeignKey<Order>(d => d.PaymentId)
@@ -96,6 +100,10 @@ public partial class OnlineOrderDbContext : DbContext
                 .HasMaxLength(20)
                 .IsUnicode(false)
                 .HasColumnName("creditCardNo");
+            entity.Property(e => e.Status)
+                .HasColumnName("Status")
+                .HasMaxLength(20)
+                .HasConversion(v => PaymentStatusToString(v), v => StringToPaymentStatus(v));
         });
 
         modelBuilder.Entity<Product>(entity =>

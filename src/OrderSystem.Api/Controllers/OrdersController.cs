@@ -40,7 +40,7 @@ public class OrdersController : ControllerBase
         {
             orderId = o.OrderId,
             address = o.Address,
-            status = OrderStatusMapper.Derive(o),
+            status = o.Status.Name,
             totalCost = o.TotalCost,
             failureReason = o.FailureReason,
             createdAt = o.CreatedAt,
@@ -69,7 +69,7 @@ public class OrdersController : ControllerBase
         return Ok(new
         {
             orderId = order.OrderId,
-            status = OrderStatusMapper.Derive(order)
+            status = order.Status.Name
         });
     }
 
@@ -137,16 +137,19 @@ public class OrdersController : ControllerBase
         await _context.SaveChangesAsync();
 
         await _publisher.PublishAsync(new OrderCreated(
-            messageId: Random.Shared.Next(),
-            userId: order.UserId,
-            paymentId: payment.PaymentId,
-            orderId: order.OrderId,
-            createdAt: now));
-
+            MessageId: Guid.NewGuid(),
+            UserId: order.UserId,
+            PaymentId: payment.PaymentId,
+            OrderId: order.OrderId,
+            CreatedAt: now,
+            Items: order.OrderItems.Select(i => new OrderItemMessage(
+                ProductId: i.ProductId,
+                Amount: i.Amount)).ToList()));
+        
         return StatusCode(202, new
         {
             orderId = order.OrderId,
-            status = "Created",
+            status = order.Status.Name,
             totalCost = order.TotalCost,
             createdAt = order.CreatedAt
         });
@@ -162,12 +165,8 @@ public class OrdersController : ControllerBase
             return NotFound(new { error = $"Order {orderId} not found" });
         }
 
-        string status;
-        try
-        {
-            status = OrderStatusMapper.Normalize(request.Status);
-        }
-        catch (ArgumentException)
+        var status = ParseOrderStatus(request.Status);
+        if (status == null)
         {
             return BadRequest(new { error = $"Unknown status: {request.Status}" });
         }
@@ -177,8 +176,10 @@ public class OrdersController : ControllerBase
             order.Address = request.Address;
         }
 
-        //cancel reasons with switch case
-        switch (status.ToLowerInvariant())
+        order.Status = status;
+
+        // Keep the legacy flags in sync for consumers that still read them
+        switch (status.Name.ToLowerInvariant())
         {
             case "cancelled":
                 order.FailureReason = "Cancelled by user";
@@ -195,21 +196,36 @@ public class OrdersController : ControllerBase
 
         await _context.SaveChangesAsync();
 
-        if (status.Equals("Cancelled", StringComparison.OrdinalIgnoreCase))
+        if (status.Name.Equals("Cancelled", StringComparison.OrdinalIgnoreCase))
         {
+            var items = await _context.OrderItems
+                .Where(i => i.OrderId == order.OrderId)
+                .Select(i => new OrderItemMessage(i.ProductId, i.Amount))
+                .ToListAsync();
+
             await _publisher.PublishAsync(new OrderCancelled(
-                messageId: Random.Shared.Next(),
-                orderId: order.OrderId,
-                paymentId: order.PaymentId));
+                MessageId: Guid.NewGuid(),
+                OrderId: order.OrderId,
+                PaymentId: order.PaymentId,
+                Items: items));
         }
 
         return Ok(new
         {
             orderId = order.OrderId,
-            status = status,
+            status = order.Status.Name,
             address = order.Address
         });
     }
+    private static OrderStatus? ParseOrderStatus(string? status) => status?.ToLowerInvariant() switch
+    {
+        "created" => OrderStatus.Created,
+        "cancelled" => OrderStatus.Cancelled,
+        "failed" => OrderStatus.Failed,
+        "confirmed" => OrderStatus.Confirmed,
+        "completed" => OrderStatus.Completed,
+        _ => null
+    };
 }
 
 public record CreateOrderRequest(int UserId, string Address, string CreditCardNo, List<OrderItemRequest> Items);
