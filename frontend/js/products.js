@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5141";
+const API_URL = "https://ordersystem-f47k.onrender.com";
 
 let productsInOrder = [];
 

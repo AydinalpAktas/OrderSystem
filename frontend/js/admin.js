@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5141";
+const API_URL = "https://ordersystem-f47k.onrender.com";
 
 const adminSection = document.getElementById('admin-section');
 const appSection = document.getElementById('app-section');

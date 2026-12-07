@@ -1,4 +1,4 @@
-const DEFAULT_API_URL = "http://localhost:5141";
+const DEFAULT_API_URL = "https://ordersystem-f47k.onrender.com";
 let currentOrders = [];
 
 function renderOrderRow(order) {
@@ -134,7 +134,7 @@ async function reloadVisibleOrders() {
     }
 }
 
-window.cancelOrder = async function(orderId) {
+window.cancelOrder = async function (orderId) {
     if (!confirm('Are you sure you want to cancel this order?')) {
         return;
     }
@@ -164,7 +164,7 @@ window.cancelOrder = async function(orderId) {
     }
 };
 
-window.changeAddress = async function(orderId) {
+window.changeAddress = async function (orderId) {
     const order = currentOrders.find(o => o.orderId === orderId);
     const currentAddress = order ? order.address : '';
     const newAddress = prompt('Enter new address:', currentAddress);

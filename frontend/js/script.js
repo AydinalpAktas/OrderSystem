@@ -10,7 +10,7 @@ import { getCurrentUserId, getCurrentUserRole } from './auth.js';
 import { showOrders } from './orders.js';
 import { showAdminButton } from './admin.js';
 
-const API_URL = "http://localhost:5141";
+const API_URL = "https://ordersystem-f47k.onrender.com";
 
 // Orders functionality
 document.getElementById("show-order-list-btn").addEventListener("click", () => {

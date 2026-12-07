@@ -2,7 +2,7 @@ import { getCurrentUserId } from './auth.js';
 import { getProductsInOrder, clearProductsInOrder, updateOrderItemsListExport } from './products.js';
 import { showOrders, pollOrderStatus } from './orders.js';
 
-const API_URL = "http://localhost:5141";
+const API_URL = "https://ordersystem-f47k.onrender.com";
 
 const modal = document.getElementById('order-modal');
 const createOrderBtn = document.getElementById('create-order-btn');
