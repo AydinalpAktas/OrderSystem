@@ -106,9 +106,9 @@ public class ProductsController : ControllerBase
 
         
         await _publisher.PublishAsync(new ProductRenewed(
-            messageId: Random.Shared.Next(),
-            productId: productId,
-            amount: request.Amount));
+            MessageId: Guid.NewGuid(),
+            ProductId: productId,
+            Amount: request.Amount));
 
         return StatusCode(202, new { productId });
     }
