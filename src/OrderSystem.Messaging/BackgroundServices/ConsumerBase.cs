@@ -12,11 +12,11 @@ public abstract class ConsumerBase<TMessage> : BackgroundService
 {
     private readonly RabbitMQConnection _connection;
     private readonly IServiceScopeFactory _scopeFactory;
-    private readonly ILogger _logger;
+    private readonly ILogger<ConsumerBase<TMessage>> _logger;
 
     protected abstract string QueueName { get; }
 
-    public ConsumerBase(RabbitMQConnection connection, IServiceScopeFactory scopeFactory, ILogger logger)
+    public ConsumerBase(RabbitMQConnection connection, IServiceScopeFactory scopeFactory, ILogger<ConsumerBase<TMessage>> logger)
     {
         _connection = connection;
         _scopeFactory = scopeFactory;

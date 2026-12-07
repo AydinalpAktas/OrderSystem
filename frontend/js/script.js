@@ -4,11 +4,13 @@ import './products.js';
 import './order-form.js';
 import './orders.js';
 import './order-items.js';
+import './admin.js';
 
-import { getCurrentUserId } from './auth.js';
+import { getCurrentUserId, getCurrentUserRole } from './auth.js';
 import { showOrders } from './orders.js';
+import { showAdminButton } from './admin.js';
 
-const API_URL = "http://localhost:3000";
+const API_URL = "http://localhost:5141";
 
 // Orders functionality
 document.getElementById("show-order-list-btn").addEventListener("click", () => {
@@ -19,4 +21,23 @@ document.getElementById("show-order-list-btn").addEventListener("click", () => {
         alert('Please login first!');
     }
 });
+
+// Initialize admin button visibility based on role
+const initAdminButton = () => {
+    const role = getCurrentUserRole();
+    if (role) {
+        showAdminButton(role);
+    }
+};
+
+// Watch for changes to user info to update admin button
+const observer = new MutationObserver(() => {
+    initAdminButton();
+});
+
+// Start observing the user-info element
+const userInfoElement = document.getElementById('user-info');
+if (userInfoElement) {
+    observer.observe(userInfoElement, { attributes: true, childList: true });
+}
 

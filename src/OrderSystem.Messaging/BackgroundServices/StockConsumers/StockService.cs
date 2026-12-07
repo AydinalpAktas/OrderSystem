@@ -153,10 +153,12 @@ public class StockService
 
         if (rows == 0)
         {
+            await tx.RollbackAsync(ct);
             _logger.LogError("Product {ProductId} not found", productId);
             return;
         }
 
+        await tx.CommitAsync(ct);
         _logger.LogInformation("Product {ProductId}: {Amount} item(s) added to stock", productId, amount);
     }
 }

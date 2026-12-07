@@ -27,7 +27,7 @@ namespace OrderSystem.Data.Migrations
                     b.Property<int>("OrderId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("orderId");
+                        .HasColumnName("order_id");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("OrderId"));
 
@@ -38,66 +38,76 @@ namespace OrderSystem.Data.Migrations
                         .HasColumnName("address");
 
                     b.Property<DateTime?>("CreatedAt")
-                        .HasColumnType("datetime")
-                        .HasColumnName("createdAt");
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("created_at");
 
                     b.Property<string>("FailureReason")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)")
-                        .HasColumnName("failureReason");
+                        .HasColumnName("failure_reason");
 
                     b.Property<bool>("PaymentConfirmed")
                         .HasColumnType("boolean")
-                        .HasColumnName("paymentConfirmed");
+                        .HasColumnName("payment_confirmed");
 
                     b.Property<int>("PaymentId")
                         .HasColumnType("integer")
-                        .HasColumnName("paymentId");
+                        .HasColumnName("payment_id");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
 
                     b.Property<bool>("StockReserved")
                         .HasColumnType("boolean");
 
                     b.Property<decimal?>("TotalCost")
-                        .HasColumnType("decimal(10, 2)")
-                        .HasColumnName("totalCost");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("total_cost");
 
                     b.Property<int>("UserId")
                         .HasColumnType("integer")
-                        .HasColumnName("userId");
+                        .HasColumnName("user_id");
 
                     b.HasKey("OrderId")
-                        .HasName("PK__Orders__0809335DDF109DCB");
+                        .HasName("orders_pkey");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex(new[] { "UserId" }, "ix_orders_user_id");
 
-                    b.HasIndex(new[] { "PaymentId" }, "uc_paymnetId")
+                    b.HasIndex(new[] { "PaymentId" }, "uc_payment_id")
                         .IsUnique();
 
-                    b.ToTable("Orders");
+                    b.ToTable("orders", (string)null);
                 });
 
             modelBuilder.Entity("OrderSystem.Data.Models.OrderItem", b =>
                 {
                     b.Property<int>("OrderId")
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("order_id");
 
                     b.Property<int>("ProductId")
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("product_id");
 
                     b.Property<int>("Amount")
                         .HasColumnType("integer")
                         .HasColumnName("amount");
 
                     b.Property<decimal>("UnitPrice")
-                        .HasColumnType("decimal(10, 2)")
-                        .HasColumnName("unitPrice");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("unit_price");
 
                     b.HasKey("OrderId", "ProductId")
-                        .HasName("PK__OrderIte__08D097A3AC9D7A7D");
+                        .HasName("order_items_pkey");
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("OrderItems");
+                    b.ToTable("order_items", (string)null);
                 });
 
             modelBuilder.Entity("OrderSystem.Data.Models.Payment", b =>
@@ -105,21 +115,26 @@ namespace OrderSystem.Data.Migrations
                     b.Property<int>("PaymentId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("paymentId");
+                        .HasColumnName("payment_id");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("PaymentId"));
 
                     b.Property<string>("CreditCardNo")
                         .IsRequired()
                         .HasMaxLength(20)
-                        .IsUnicode(false)
                         .HasColumnType("character varying(20)")
-                        .HasColumnName("creditCardNo");
+                        .HasColumnName("credit_card_no");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status");
 
                     b.HasKey("PaymentId")
-                        .HasName("PK__Payments__A0D9EFC63135B5AF");
+                        .HasName("payments_pkey");
 
-                    b.ToTable("Payments");
+                    b.ToTable("payments", (string)null);
                 });
 
             modelBuilder.Entity("OrderSystem.Data.Models.Product", b =>
@@ -127,28 +142,29 @@ namespace OrderSystem.Data.Migrations
                     b.Property<int>("ProductId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("productId");
+                        .HasColumnName("product_id");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ProductId"));
 
                     b.Property<decimal>("CurrentPrice")
-                        .HasColumnType("decimal(10, 2)")
-                        .HasColumnName("currentPrice");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("current_price");
 
                     b.Property<string>("ProductName")
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)")
-                        .HasColumnName("productName");
+                        .HasColumnName("product_name");
 
                     b.Property<int>("Stock")
                         .HasColumnType("integer")
                         .HasColumnName("stock");
 
                     b.HasKey("ProductId")
-                        .HasName("PK__Products__2D10D16AD6EAA6C6");
+                        .HasName("products_pkey");
 
-                    b.ToTable("Products");
+                    b.ToTable("products", (string)null);
                 });
 
             modelBuilder.Entity("OrderSystem.Data.Models.User", b =>
@@ -156,7 +172,7 @@ namespace OrderSystem.Data.Migrations
                     b.Property<int>("UserId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
-                        .HasColumnName("userId");
+                        .HasColumnName("user_id");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("UserId"));
 
@@ -175,21 +191,22 @@ namespace OrderSystem.Data.Migrations
                     b.Property<string>("Role")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("role");
 
                     b.Property<string>("UserName")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)")
-                        .HasColumnName("userName");
+                        .HasColumnName("user_name");
 
                     b.HasKey("UserId")
-                        .HasName("PK__Users__CB9A1CFF709D76E4");
+                        .HasName("users_pkey");
 
-                    b.HasIndex(new[] { "Email" }, "UQ__Users__AB6E6164169F99A8")
+                    b.HasIndex(new[] { "Email" }, "uq_users_email")
                         .IsUnique();
 
-                    b.ToTable("Users");
+                    b.ToTable("users", (string)null);
                 });
 
             modelBuilder.Entity("OrderSystem.Data.Models.Order", b =>
@@ -198,13 +215,13 @@ namespace OrderSystem.Data.Migrations
                         .WithOne("Order")
                         .HasForeignKey("OrderSystem.Data.Models.Order", "PaymentId")
                         .IsRequired()
-                        .HasConstraintName("fk_paymentId");
+                        .HasConstraintName("fk_payment_id");
 
                     b.HasOne("OrderSystem.Data.Models.User", "User")
                         .WithMany("Orders")
                         .HasForeignKey("UserId")
                         .IsRequired()
-                        .HasConstraintName("FK_userID");
+                        .HasConstraintName("fk_user_id");
 
                     b.Navigation("Payment");
 
@@ -217,13 +234,13 @@ namespace OrderSystem.Data.Migrations
                         .WithMany("OrderItems")
                         .HasForeignKey("OrderId")
                         .IsRequired()
-                        .HasConstraintName("FK__OrderItem__Order__5AEE82B9");
+                        .HasConstraintName("fk_order_items_order");
 
                     b.HasOne("OrderSystem.Data.Models.Product", "Product")
                         .WithMany("OrderItems")
                         .HasForeignKey("ProductId")
                         .IsRequired()
-                        .HasConstraintName("FK__OrderItem__Produ__5BE2A6F2");
+                        .HasConstraintName("fk_order_items_product");
 
                     b.Navigation("Order");
 

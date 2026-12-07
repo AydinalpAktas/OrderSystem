@@ -6,6 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
+builder.Services.AddLogging();
 builder.Services.AddControllers();
 builder.Services.AddDbContext<OnlineOrderDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
@@ -18,7 +19,7 @@ builder.Services.AddMessaging(builder.Configuration);
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy => policy
-        .WithOrigins("http://localhost:5500", "https://yourapp.cloudflare.app") // TODO: Change the link according to hosting link.
+        .WithOrigins("http://localhost:5500", "http://127.0.0.1:5500", "https://yourapp.cloudflare.app") // TODO: Change the link according to hosting link.
         .AllowAnyHeader()
         .AllowAnyMethod());
 });

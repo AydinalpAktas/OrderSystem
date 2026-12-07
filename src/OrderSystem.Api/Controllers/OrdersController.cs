@@ -110,7 +110,7 @@ public class OrdersController : ControllerBase
         _context.Payments.Add(payment);
         await _context.SaveChangesAsync();
 
-        var now = DateTime.UtcNow;
+        var now = DateTime.SpecifyKind(DateTime.UtcNow, DateTimeKind.Unspecified);
         var order = new Order
         {
             UserId = request.UserId,
@@ -165,10 +165,37 @@ public class OrdersController : ControllerBase
             return NotFound(new { error = $"Order {orderId} not found" });
         }
 
-        var status = ParseOrderStatus(request.Status);
-        if (status == null)
+        if (string.IsNullOrWhiteSpace(request.Status) && string.IsNullOrWhiteSpace(request.Address))
         {
-            return BadRequest(new { error = $"Unknown status: {request.Status}" });
+            return BadRequest(new { error = "status or address is required" });
+        }
+
+        OrderStatus? status = null;
+        if (!string.IsNullOrWhiteSpace(request.Status))
+        {
+            status = ParseOrderStatus(request.Status);
+            if (status == null)
+            {
+                return BadRequest(new { error = $"Unknown status: {request.Status}" });
+            }
+
+            order.Status = status;
+
+            // Keep the legacy flags in sync for consumers that still read them
+            switch (status.Name.ToLowerInvariant())
+            {
+                case "cancelled":
+                    order.FailureReason = "Cancelled by user";
+                    break;
+                case "failed":
+                    order.FailureReason ??= "Failed";
+                    break;
+                case "confirmed":
+                case "completed":
+                    order.PaymentConfirmed = true;
+                    order.StockReserved = true;
+                    break;
+            }
         }
 
         if (!string.IsNullOrWhiteSpace(request.Address))
@@ -176,27 +203,9 @@ public class OrdersController : ControllerBase
             order.Address = request.Address;
         }
 
-        order.Status = status;
-
-        // Keep the legacy flags in sync for consumers that still read them
-        switch (status.Name.ToLowerInvariant())
-        {
-            case "cancelled":
-                order.FailureReason = "Cancelled by user";
-                break;
-            case "failed":
-                order.FailureReason ??= "Failed";
-                break;
-            case "confirmed":
-            case "completed":
-                order.PaymentConfirmed = true;
-                order.StockReserved = true;
-                break;
-        }
-
         await _context.SaveChangesAsync();
 
-        if (status.Name.Equals("Cancelled", StringComparison.OrdinalIgnoreCase))
+        if (status != null && status.Name.Equals("Cancelled", StringComparison.OrdinalIgnoreCase))
         {
             var items = await _context.OrderItems
                 .Where(i => i.OrderId == order.OrderId)
@@ -230,4 +239,4 @@ public class OrdersController : ControllerBase
 
 public record CreateOrderRequest(int UserId, string Address, string CreditCardNo, List<OrderItemRequest> Items);
 public record OrderItemRequest(int ProductId, int Amount);
-public record UpdateOrderRequest(string Status, string? Address);
+public record UpdateOrderRequest(string? Status, string? Address);

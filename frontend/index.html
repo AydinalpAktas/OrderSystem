@@ -24,6 +24,13 @@
     </header>
 
     <main>
+        <div
+            style="background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; padding: 10px 16px; text-align: center; font-size: 14px;">
+            <strong>Disclaimer:</strong> This is a homework project. Do not enter real values in any of the fields—the
+            database stores them as entered. By using this website, you acknowledge this and agree not to submit real or
+            sensitive information.
+        </div>
+
         <!-- Auth Section -->
         <div id="auth-section" class="auth-section">
             <div class="auth-container">
@@ -37,6 +44,12 @@
                     <input type="email" id="email" name="email" required>
                     <label for="password">Password:</label>
                     <input type="password" id="password" name="password" required>
+                    <div id="register-terms" style="display: none; margin: 10px 0;">
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                            <input type="checkbox" id="disclaimer-accept" checked style="width: auto;">
+                            <span>I acknowledge this is a homework project and I will not enter real information.</span>
+                        </label>
+                    </div>
                     <button type="submit" id="auth-submit">Login</button>
                 </form>
                 <p>
@@ -100,12 +113,68 @@
                         <input type="text" id="order-address" name="order-address" required>
                         <label for="order-credit-card">Credit Card Number:</label>
                         <input type="text" id="order-credit-card" name="order-credit-card" required>
+                        <small style="color: #856404; display: block; margin-top: 4px; margin-bottom: 10px;">Warning:
+                            Credit card numbers ending in "0000" are accepted as invalid.</small>
                         <p>Order Cost: <span id="order-cost">0</span> ₺</p>
                         <label>Order Items:</label>
                         <ul id="order-items-list"></ul>
                         <div class="modal-buttons">
                             <button type="submit" id="confirm-order-btn" class="confirm-btn">Create Order</button>
                             <button type="button" id="cancel-order-btn" class="cancel-btn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Section (hidden unless admin) -->
+        <div id="admin-section" style="display: none;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+                <h2 style="margin-bottom: 0;">Admin Dashboard</h2>
+                <button id="add-product-btn" class="add-product-btn" style="margin-bottom: 0;">Add New Product</button>
+            </div>
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="products">Products</button>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="admin-products-tab" class="admin-tab-content active">
+                <div class="admin-products-container">
+                    <table id="admin-products-table" class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Product ID</th>
+                                <th>Product Name</th>
+                                <th>Current Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Edit Modal -->
+        <div id="product-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="product-modal-title">Edit Product</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="product-form">
+                        <input type="hidden" id="product-id">
+                        <label for="product-name">Product Name:</label>
+                        <input type="text" id="product-name" name="product-name" required>
+                        <label for="product-price">Current Price:</label>
+                        <input type="number" id="product-price" name="product-price" step="0.01" required>
+                        <label for="product-stock">Stock:</label>
+                        <input type="number" id="product-stock" name="product-stock" required>
+                        <div class="modal-buttons">
+                            <button type="submit" id="save-product-btn" class="confirm-btn">Save</button>
+                            <button type="button" id="cancel-product-btn" class="cancel-btn">Cancel</button>
                         </div>
                     </form>
                 </div>

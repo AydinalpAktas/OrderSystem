@@ -9,9 +9,9 @@ public class PaymentService
 {
     private readonly IMessagePublisher _publisher;
     private readonly OnlineOrderDbContext _db;
-    private readonly ILogger _logger;
+    private readonly ILogger<PaymentService> _logger;
 
-    public PaymentService(IMessagePublisher publisher, OnlineOrderDbContext db, ILogger logger)
+    public PaymentService(IMessagePublisher publisher, OnlineOrderDbContext db, ILogger<PaymentService> logger)
     {
         _publisher = publisher;
         _db = db;
@@ -94,7 +94,7 @@ public class PaymentService
             .ExecuteUpdateAsync(s => s.SetProperty(p => p.Status, PaymentStatus.Confirmed), ct);
 
         var orderConfirmed = 0;
-        
+
         if (confirmed != 0)
         {
             orderConfirmed = await _db.Orders
@@ -119,7 +119,7 @@ public class PaymentService
             return;
         }
 
-        await _publisher.PublishAsync(new PaymentConfirmed(Guid.NewGuid(), order.OrderId, paymentId));
+        await _publisher.PublishAsync(new PaymentConfirmed(MessageId: Guid.NewGuid(), OrderId: order.OrderId, PaymentId: paymentId));
         _logger.LogInformation("Payment {PaymentId}: Confirmed for Order {OrderId}", paymentId, order.OrderId);
     }
 

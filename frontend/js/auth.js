@@ -1,7 +1,4 @@
-import { TEST_USER } from './for-test.js';
-
-// TODO: TEST DATA - See for-test.js lines 5-11
-const API_URL = "http://localhost:3000";
+const API_URL = "http://localhost:5141";
 
 let currentUserId = null;
 let currentUserRole = null;
@@ -12,9 +9,12 @@ const authSwitchBtn = document.getElementById('auth-switch-btn');
 const authSwitchText = document.getElementById('auth-switch-text');
 const authTitle = document.getElementById('auth-title');
 const registerFields = document.getElementById('register-fields');
+const registerTerms = document.getElementById('register-terms');
+const disclaimerAccept = document.getElementById('disclaimer-accept');
 const authError = document.getElementById('auth-error');
 const authSection = document.getElementById('auth-section');
 const appSection = document.getElementById('app-section');
+const adminSection = document.getElementById('admin-section');
 const userInfo = document.getElementById('user-info');
 const userDisplay = document.getElementById('user-display');
 const logoutBtn = document.getElementById('logout-btn');
@@ -29,14 +29,18 @@ authSwitchBtn.addEventListener('click', () => {
         authSwitchText.textContent = "Don't have an account?";
         authSwitchBtn.textContent = 'Register';
         registerFields.style.display = 'none';
+        registerTerms.style.display = 'none';
         document.getElementById('username').removeAttribute('required');
+        disclaimerAccept.removeAttribute('required');
     } else {
         authTitle.textContent = 'Register';
         authSubmit.textContent = 'Register';
         authSwitchText.textContent = 'Already have an account?';
         authSwitchBtn.textContent = 'Login';
         registerFields.style.display = 'block';
+        registerTerms.style.display = 'block';
         document.getElementById('username').setAttribute('required', 'true');
+        disclaimerAccept.setAttribute('required', 'true');
     }
     authError.style.display = 'none';
 });
@@ -49,6 +53,11 @@ authForm.addEventListener('submit', async (e) => {
     if (isLoginMode) {
         await login(email, password);
     } else {
+        if (!disclaimerAccept.checked) {
+            authError.textContent = 'You must acknowledge the disclaimer to register.';
+            authError.style.display = 'block';
+            return;
+        }
         const username = document.getElementById('username').value;
         await register(email, username, password);
     }
@@ -57,18 +66,6 @@ authForm.addEventListener('submit', async (e) => {
 logoutBtn.addEventListener('click', logout);
 
 async function login(email, password) {
-    // TODO: TEST DATA - See for-test.js lines 5-11
-    // Replace with API call after backend implementation
-    if (email === TEST_USER.email && password === TEST_USER.password) {
-        currentUserId = TEST_USER.userId;
-        currentUserRole = TEST_USER.role;
-        showApp();
-    } else {
-        authError.textContent = 'Invalid email or password';
-        authError.style.display = 'block';
-    }
-
-    /* Original API call (uncomment after backend implementation):
     try {
         const response = await fetch(`${API_URL}/api/auth/login`, {
             method: 'POST',
@@ -92,23 +89,9 @@ async function login(email, password) {
         authError.textContent = 'Network error';
         authError.style.display = 'block';
     }
-    */
 }
 
 async function register(email, username, password) {
-    // TODO: TEST DATA - See for-test.js lines 5-11
-    // For testing, just simulate successful registration
-    if (email === TEST_USER.email) {
-        authError.textContent = 'Email already exists';
-        authError.style.display = 'block';
-        return;
-    }
-
-    currentUserId = TEST_USER.userId;
-    currentUserRole = TEST_USER.role;
-    showApp();
-
-    /* Original API call (uncomment after backend implementation):
     try {
         const response = await fetch(`${API_URL}/api/users`, {
             method: 'POST',
@@ -132,7 +115,6 @@ async function register(email, username, password) {
         authError.textContent = 'Network error';
         authError.style.display = 'block';
     }
-    */
 }
 
 function logout() {
@@ -140,13 +122,26 @@ function logout() {
     currentUserRole = null;
     authSection.style.display = 'flex';
     appSection.style.display = 'none';
+    if (adminSection) {
+        adminSection.style.display = 'none';
+    }
     userInfo.style.display = 'none';
     authForm.reset();
 }
 
 function showApp() {
     authSection.style.display = 'none';
-    appSection.style.display = 'block';
+    if (currentUserRole === 'Admin') {
+        appSection.style.display = 'none';
+        if (adminSection) {
+            adminSection.style.display = 'block';
+        }
+    } else {
+        appSection.style.display = 'block';
+        if (adminSection) {
+            adminSection.style.display = 'none';
+        }
+    }
     userInfo.style.display = 'flex';
     userDisplay.textContent = `User ID: ${currentUserId} (${currentUserRole})`;
 }

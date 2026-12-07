@@ -1,18 +1,10 @@
-import { TEST_PRODUCTS } from './for-test.js';
-
-// TODO: TEST DATA - See for-test.js lines 14-45
-const API_URL = "http://localhost:3000";
+const API_URL = "http://localhost:5141";
 
 let productsInOrder = [];
 
 document.getElementById("show-product-list-btn").addEventListener("click", showProducts);
 
 async function showProducts() {
-    // TODO: TEST DATA - See for-test.js lines 14-45
-    // Replace with API call after backend implementation
-    renderProducts(TEST_PRODUCTS);
-
-    /* Original API call (uncomment after backend implementation):
     try {
         const response = await fetch(`${API_URL}/api/products`);
         const data = await response.json();
@@ -25,7 +17,6 @@ async function showProducts() {
     } catch (error) {
         console.error('Error:', error);
     }
-    */
 }
 
 function renderProducts(products) {
@@ -74,7 +65,7 @@ function renderProducts(products) {
     }
 }
 
-window.handleProductCheckbox = function(checkbox) {
+window.handleProductCheckbox = function (checkbox) {
     const productId = parseInt(checkbox.dataset.productId);
     const productName = checkbox.dataset.productName;
     const productPrice = parseFloat(checkbox.dataset.productPrice);
@@ -110,7 +101,7 @@ window.handleProductCheckbox = function(checkbox) {
     updateOrderItemsList();
 };
 
-window.handleQuantityChange = function(quantityInput) {
+window.handleQuantityChange = function (quantityInput) {
     const productId = parseInt(quantityInput.dataset.productId);
     const quantity = parseInt(quantityInput.value);
 
@@ -148,7 +139,7 @@ export function clearProductsInOrder() {
     // Re-render products table to reset checkbox states if visible
     const productsTable = document.getElementById('products-table');
     if (productsTable.style.display !== 'none') {
-        renderProducts(TEST_PRODUCTS);
+        showProducts();
     }
 }
 

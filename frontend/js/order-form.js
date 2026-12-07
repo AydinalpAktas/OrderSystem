@@ -1,10 +1,8 @@
 import { getCurrentUserId } from './auth.js';
 import { getProductsInOrder, clearProductsInOrder, updateOrderItemsListExport } from './products.js';
-import { showOrders, refreshOrdersTable } from './orders.js';
-import { getNextOrderId, TEST_ORDERS } from './for-test.js';
+import { showOrders } from './orders.js';
 
-// TODO: TEST DATA - See for-test.js lines 111-115
-const API_URL = "http://localhost:3000";
+const API_URL = "http://localhost:5141";
 
 const modal = document.getElementById('order-modal');
 const createOrderBtn = document.getElementById('create-order-btn');
@@ -54,36 +52,6 @@ async function createOrder(e) {
         }))
     };
 
-    // TODO: TEST DATA - See for-test.js lines 111-115
-    // Replace with API call after backend implementation
-    const newOrderId = getNextOrderId();
-    const totalCost = productsInOrder.reduce((sum, item) => sum + (item.unitPrice * item.amount), 0);
-
-    // Add new order to TEST_ORDERS
-    const newOrder = {
-        orderId: newOrderId,
-        address: address,
-        status: "Created",
-        totalCost: totalCost,
-        failureReason: null,
-        createdAt: new Date().toISOString(),
-        items: productsInOrder.map(item => ({
-            productId: item.productId,
-            productName: item.productName,
-            unitPrice: item.unitPrice,
-            amount: item.amount
-        }))
-    };
-    TEST_ORDERS.unshift(newOrder);
-
-    alert(`Order created successfully! Order ID: ${newOrderId}`);
-    clearProductsInOrder();
-    closeOrderForm();
-    document.getElementById('create-order-form').reset();
-    // Refresh orders table without toggling visibility
-    refreshOrdersTable(TEST_ORDERS);
-
-    /* Original API call (uncomment after backend implementation):
     try {
         const response = await fetch(`${API_URL}/api/orders`, {
             method: 'POST',
@@ -100,8 +68,8 @@ async function createOrder(e) {
             clearProductsInOrder();
             closeOrderForm();
             document.getElementById('create-order-form').reset();
-            // Refresh orders table without toggling visibility
-            refreshOrdersTable(orders);
+            // Refresh orders display
+            showOrders(userId, API_URL);
         } else {
             alert(`Failed to create order: ${data.error}`);
         }
@@ -109,5 +77,4 @@ async function createOrder(e) {
         console.error('Error:', error);
         alert('Network error while creating order');
     }
-    */
 }
