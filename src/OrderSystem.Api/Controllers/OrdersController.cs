@@ -60,7 +60,7 @@ public class OrdersController : ControllerBase
     [HttpGet("{orderId}")]
     public async Task<IActionResult> GetOrderStatus(int orderId, CancellationToken ct)
     {
-        var deadline = DateTime.UtcNow.AddSeconds(60);
+    
 
         while (true)
         {
@@ -76,14 +76,13 @@ public class OrdersController : ControllerBase
             var status = order.Status.Name;
 
             
-            if (!status.Equals("Created", StringComparison.OrdinalIgnoreCase) &&
-                !status.Equals("Confirmed", StringComparison.OrdinalIgnoreCase) ||
-                DateTime.UtcNow >= deadline)
+            if (status.Equals("Created", StringComparison.OrdinalIgnoreCase))
             {
+                await _context.Orders
+                    .Where(o => o.OrderId == orderId)
+                    .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, OrderStatus.Completed), ct);
                 return Ok(new { orderId = order.OrderId, status });
             }
-
-            await Task.Delay(TimeSpan.FromSeconds(2), ct);
         }
     }
 

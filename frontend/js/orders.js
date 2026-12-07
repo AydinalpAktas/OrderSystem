@@ -84,6 +84,36 @@ export function handleOrdersTable(ordersTableElement, ordersBodyElement, orders)
     }
 }
 
+export async function getOrderStatus(orderId, API_URL = DEFAULT_API_URL) {
+    try {
+        const response = await fetch(`${API_URL}/api/orders/${orderId}`);
+        const data = await response.json();
+
+        if (response.ok) {
+            const order = currentOrders.find(o => o.orderId === orderId);
+            if (order) {
+                order.status = data.status;
+                refreshOrdersTable(currentOrders);
+            }
+            return data;
+        }
+        console.error('Error:', data.error);
+        return null;
+    } catch (error) {
+        console.error('Error:', error);
+        return null;
+    }
+}
+
+
+export async function pollOrderStatus(orderId, API_URL = DEFAULT_API_URL) {
+    const data = await getOrderStatus(orderId, API_URL);
+    if (data) {
+        await reloadVisibleOrders();
+    }
+    return data;
+}
+
 export function refreshOrdersTable(orders) {
     currentOrders = orders;
     const ordersTableElement = document.getElementById("orders-table");

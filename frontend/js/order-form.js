@@ -1,6 +1,6 @@
 import { getCurrentUserId } from './auth.js';
 import { getProductsInOrder, clearProductsInOrder, updateOrderItemsListExport } from './products.js';
-import { showOrders } from './orders.js';
+import { showOrders, pollOrderStatus } from './orders.js';
 
 const API_URL = "http://localhost:5141";
 
@@ -68,8 +68,9 @@ async function createOrder(e) {
             clearProductsInOrder();
             closeOrderForm();
             document.getElementById('create-order-form').reset();
-            // Refresh orders display
+            // Refresh orders display, then wait for the order to reach a final status
             showOrders(userId, API_URL);
+            pollOrderStatus(data.orderId, API_URL);
         } else {
             alert(`Failed to create order: ${data.error}`);
         }

@@ -133,7 +133,8 @@ productForm.addEventListener('submit', async (e) => {
                 },
                 body: JSON.stringify({
                     productName,
-                    currentPrice
+                    currentPrice,
+                    stock
                 })
             });
 
