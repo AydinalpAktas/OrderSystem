@@ -60,8 +60,6 @@ public class OrdersController : ControllerBase
     [HttpGet("{orderId}")]
     public async Task<IActionResult> GetOrderStatus(int orderId, CancellationToken ct)
     {
-    
-
         while (true)
         {
             var order = await _context.Orders
@@ -75,14 +73,21 @@ public class OrdersController : ControllerBase
 
             var status = order.Status.Name;
 
-            
-            if (status.Equals("Created", StringComparison.OrdinalIgnoreCase))
+
+            if (status.Equals(OrderStatus.Confirmed.Name, StringComparison.OrdinalIgnoreCase))
             {
                 await _context.Orders
                     .Where(o => o.OrderId == orderId)
                     .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, OrderStatus.Completed), ct);
+                return Ok(new { orderId = order.OrderId, status = OrderStatus.Completed.Name });
+            }
+
+            if (!status.Equals(OrderStatus.Created.Name, StringComparison.OrdinalIgnoreCase))
+            {
                 return Ok(new { orderId = order.OrderId, status });
             }
+
+            await Task.Delay(250, ct);
         }
     }
 
@@ -158,7 +163,7 @@ public class OrdersController : ControllerBase
             Items: order.OrderItems.Select(i => new OrderItemMessage(
                 ProductId: i.ProductId,
                 Amount: i.Amount)).ToList()));
-        
+
         return StatusCode(202, new
         {
             orderId = order.OrderId,
