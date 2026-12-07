@@ -56,21 +56,35 @@ public class OrdersController : ControllerBase
         return Ok(new { orders = result });
     }
 
-    //Get the orders status
+    //Get the orders status 
     [HttpGet("{orderId}")]
-    public async Task<IActionResult> GetOrderStatus(int orderId)
+    public async Task<IActionResult> GetOrderStatus(int orderId, CancellationToken ct)
     {
-        var order = await _context.Orders.FindAsync(orderId);
-        if (order == null)
-        {
-            return NotFound(new { error = $"Order {orderId} not found" });
-        }
+        var deadline = DateTime.UtcNow.AddSeconds(60);
 
-        return Ok(new
+        while (true)
         {
-            orderId = order.OrderId,
-            status = order.Status.Name
-        });
+            var order = await _context.Orders
+                .AsNoTracking()
+                .FirstOrDefaultAsync(o => o.OrderId == orderId, ct);
+
+            if (order == null)
+            {
+                return NotFound(new { error = $"Order {orderId} not found" });
+            }
+
+            var status = order.Status.Name;
+
+            
+            if (!status.Equals("Created", StringComparison.OrdinalIgnoreCase) &&
+                !status.Equals("Confirmed", StringComparison.OrdinalIgnoreCase) ||
+                DateTime.UtcNow >= deadline)
+            {
+                return Ok(new { orderId = order.OrderId, status });
+            }
+
+            await Task.Delay(TimeSpan.FromSeconds(2), ct);
+        }
     }
 
     //Creating a order

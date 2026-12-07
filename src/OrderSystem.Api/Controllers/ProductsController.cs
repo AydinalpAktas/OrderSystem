@@ -69,14 +69,19 @@ public class ProductsController : ControllerBase
             return NotFound(new { error = $"Product {productId} not found" });
         }
 
-        if (string.IsNullOrWhiteSpace(request.ProductName) || request.CurrentPrice < 0)
+        if (string.IsNullOrWhiteSpace(request.ProductName) || request.CurrentPrice < 0 ||
+            (request.Stock.HasValue && request.Stock < 0))
         {
-            return BadRequest(new { error = "productName is required; currentPrice must be >= 0" });
+            return BadRequest(new { error = "productName is required; currentPrice and stock must be >= 0" });
         }
 
-        
+
         product.ProductName = request.ProductName;
         product.CurrentPrice = request.CurrentPrice;
+        if (request.Stock.HasValue)
+        {
+            product.Stock = request.Stock.Value;
+        }
 
         await _context.SaveChangesAsync();
 
@@ -115,5 +120,5 @@ public class ProductsController : ControllerBase
 }
 
 public record CreateProductRequest(string ProductName, decimal CurrentPrice, int Stock);
-public record UpdateProductRequest(string ProductName, decimal CurrentPrice);
+public record UpdateProductRequest(string ProductName, decimal CurrentPrice, int? Stock);
 public record AddStockRequest(int Amount);
