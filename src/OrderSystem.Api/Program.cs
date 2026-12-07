@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using OrderSystem.Data.Models;
 using OrderSystem.Messaging;
@@ -10,6 +11,7 @@ builder.Services.AddLogging();
 builder.Services.AddControllers();
 builder.Services.AddDbContext<OnlineOrderDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+builder.Services.AddSingleton<PasswordHasher<User>>();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

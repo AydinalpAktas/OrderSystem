@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OrderSystem.Data.Models;
@@ -9,10 +10,12 @@ namespace OrderSystem.Api.Controllers;
 public class UsersController : ControllerBase
 {
     private readonly OnlineOrderDbContext _context;
+    private readonly PasswordHasher<User> _passwordHasher;
 
-    public UsersController(OnlineOrderDbContext context)
+    public UsersController(OnlineOrderDbContext context, PasswordHasher<User> passwordHasher)
     {
         _context = context;
+        _passwordHasher = passwordHasher;
     }
 
     //Create User
@@ -36,9 +39,9 @@ public class UsersController : ControllerBase
         {
             Email = request.Email,
             UserName = request.UserName,
-            Password = request.Password,
-            Role = "Customer" 
+            Role = "Customer"
         };
+        user.Password = _passwordHasher.HashPassword(user, request.Password);
 
         _context.Users.Add(user);
         await _context.SaveChangesAsync();
@@ -58,7 +61,13 @@ public class UsersController : ControllerBase
         var user = await _context.Users
             .FirstOrDefaultAsync(u => u.Email == request.Email);
 
-        if (user == null || user.Password != request.Password)
+        if (user == null)
+        {
+            return Unauthorized(new { error = "Invalid email or password" });
+        }
+
+        var result = _passwordHasher.VerifyHashedPassword(user, user.Password, request.Password);
+        if (result == PasswordVerificationResult.Failed)
         {
             return Unauthorized(new { error = "Invalid email or password" });
         }
