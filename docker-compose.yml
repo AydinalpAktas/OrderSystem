@@ -11,17 +11,18 @@ services:
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
 
-  sqlserver:
-    image: mcr.microsoft.com/mssql/server:2022-latest
-    container_name: ordersystem-sqlserver
+  postgres:
+    image: postgres:16
+    container_name: ordersystem-postgres
     ports:
-      - "1433:1433"
+      - "5432:5432"
     environment:
-      ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: "}'qSskshFP/F,"
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_DB: OnlineOrder
     volumes:
-      - sqlserver_data:/var/opt/mssql
+      - postgres_data:/var/lib/postgresql/data
 
 volumes:
   rabbitmq_data:
-  sqlserver_data:
+  postgres_data:
