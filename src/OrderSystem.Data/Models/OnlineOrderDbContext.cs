@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
+using Npgsql.EntityFrameworkCore.PostgreSQL;
+using OrderSystem.Contracts;
 
 namespace OrderSystem.Data.Models;
 
@@ -28,11 +30,14 @@ public partial class OnlineOrderDbContext : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         if (!optionsBuilder.IsConfigured)
-            optionsBuilder.UseSqlServer("Server=localhost;Database=OnlineOrder;Integrated Security=True;TrustServerCertificate=True");
+            optionsBuilder.UseNpgsql("Host=localhost;Port=5432;Database=OnlineOrder;Username=postgres;Password=postgres123");
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Order>().Ignore(e => e.Status);
+        modelBuilder.Entity<Payment>().Ignore(e => e.Status);
+
         modelBuilder.Entity<Order>(entity =>
         {
             entity.HasKey(e => e.OrderId).HasName("PK__Orders__0809335DDF109DCB");
