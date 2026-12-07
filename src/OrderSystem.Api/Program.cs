@@ -25,7 +25,7 @@ builder.Services.AddMessaging(builder.Configuration);
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy => policy
-        .WithOrigins("http://localhost:5500", "http://127.0.0.1:5500", "https://ordersystem.aydinalpaktas-06.workers.dev/") // TODO: Change the link according to hosting link.
+        .WithOrigins("http://localhost:5500", "http://127.0.0.1:5500", "https://ordersystem.aydinalpaktas-06.workers.dev")
         .AllowAnyHeader()
         .AllowAnyMethod());
 });
