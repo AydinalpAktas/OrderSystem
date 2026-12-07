@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using OrderSystem.Data;
 using OrderSystem.Data.Models;
 using OrderSystem.Messaging;
 
@@ -9,8 +10,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddLogging();
 builder.Services.AddControllers();
+var connectionString = NeonConnectionHelper.ResolveConnectionString(
+    builder.Configuration,
+    preferUnpooled: EF.IsDesignTime);
 builder.Services.AddDbContext<OnlineOrderDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+    options.UseNpgsql(connectionString));
 builder.Services.AddSingleton<PasswordHasher<User>>();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using Npgsql.EntityFrameworkCore.PostgreSQL;
@@ -30,7 +30,13 @@ public partial class OnlineOrderDbContext : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         if (!optionsBuilder.IsConfigured)
-            optionsBuilder.UseNpgsql("Host=localhost;Port=5432;Database=onlineorder;Username=postgres;Password=egrsql");
+        {
+            var connectionString = NeonConnectionHelper.ResolveConnectionString(
+                configuration: null,
+                preferUnpooled: true)
+                ?? "Host=localhost;Port=5432;Database=onlineorder;Username=postgres;Password=egrsql";
+            optionsBuilder.UseNpgsql(connectionString);
+        }
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

@@ -1,0 +1,36 @@
+# Version control
+.git
+.gitignore
+
+# Dependencies (reinstalled in container)
+node_modules/
+vendor/
+venv/
+__pycache__/
+
+# Build artifacts (generated in container)
+dist/
+build/
+out/
+.next/
+
+# Secrets and environment
+.env
+.env.*
+*.pem
+*.key
+
+# OS and Editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+logs/
+
+# Documentation (optional)
+**/*.md
+docs/

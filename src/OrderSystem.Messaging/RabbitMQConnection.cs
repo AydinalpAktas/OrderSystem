@@ -25,19 +25,23 @@ public class RabbitMQConnection : IAsyncDisposable
             // If there is a connection don't create a new one
             if (_connection is { IsOpen: true }) return _connection;
 
-            var factory = new ConnectionFactory
+            var factory = string.IsNullOrEmpty(_settings.Url)
+            ? new ConnectionFactory
             {
                 HostName = _settings.HostName,
                 Port = _settings.Port,
                 UserName = _settings.UserName,
                 Password = _settings.Password
-            };
+            }
+            : new ConnectionFactory { Uri = new Uri(_settings.Url) };
 
             // Wait for RabbitMQ to accept connections try 10 times and leave after 10
             for (var attempt = 1; ; attempt++)
             {
                 try
                 {
+                    _logger.LogInformation("RabbitMQ url configured: {HasUrl}; endpoint: {Endpoint}",
+                        !string.IsNullOrEmpty(_settings.Url), factory.Endpoint);
                     _connection = await factory.CreateConnectionAsync(ct);
                     return _connection;
                 }
