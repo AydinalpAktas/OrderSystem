@@ -4,7 +4,7 @@ let currentOrders = [];
 function renderOrderRow(order) {
     const canCancel = order.status === 'Confirmed' || order.status === 'Created';
     const canComplete = order.status === 'Confirmed';
-    const canEditAddress = order.status !== 'Completed' && order.status !== 'Cancelled';
+    const canEditAddress = order.status !== 'Completed' && order.status !== 'Cancelled' && order.status !== 'Failed';
     return `
         <tr>
             <td>
