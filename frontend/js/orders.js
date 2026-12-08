@@ -15,9 +15,15 @@ function renderOrderRow(order) {
             <td>${order.totalCost} ₺</td>
             <td>${new Date(order.createdAt).toLocaleString()}</td>
             <td class="status-cell">
-                <a class="status-color-${order.status}">●</a> ${order.status}
-                ${canComplete ? `<button onclick="completeOrder(${order.orderId})" class="complete-order-btn-inline">Complete</button>` : ''}
-                ${canCancel ? `<button onclick="cancelOrder(${order.orderId})" class="cancel-order-btn-inline">Cancel</button>` : ''}
+                <div class="status-cell-content">
+                    <span class="status-text"><a class="status-color-${order.status}">●</a> ${order.status}</span>
+                    ${(canComplete || canCancel) ? `
+                        <div class="status-actions">
+                            ${canComplete ? `<button onclick="completeOrder(${order.orderId})" class="complete-order-btn-inline">Complete</button>` : ''}
+                            ${canCancel ? `<button onclick="cancelOrder(${order.orderId})" class="cancel-order-btn-inline">Cancel</button>` : ''}
+                        </div>
+                    ` : ''}
+                </div>
             </td>
             <td style="width: 50%; text-align: left">
             <div class="order-items-container">
