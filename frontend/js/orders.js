@@ -4,12 +4,13 @@ let currentOrders = [];
 function renderOrderRow(order) {
     const canCancel = order.status === 'Confirmed' || order.status === 'Created';
     const canComplete = order.status === 'Confirmed';
+    const canEditAddress = order.status !== 'Completed' && order.status !== 'Cancelled';
     return `
         <tr>
             <td>
                 <div class="address-cell">
                     <span class="address-text">${order.address}</span>
-                    <button onclick="changeAddress(${order.orderId})" class="change-address-btn">✎</button>
+                    ${canEditAddress ? `<button onclick="changeAddress(${order.orderId})" class="change-address-btn">✎</button>` : ''}
                 </div>
             </td>
             <td>${order.totalCost} ₺</td>
