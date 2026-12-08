@@ -3,6 +3,7 @@ let currentOrders = [];
 
 function renderOrderRow(order) {
     const canCancel = order.status === 'Confirmed' || order.status === 'Created';
+    const canComplete = order.status === 'Confirmed';
     return `
         <tr>
             <td>
@@ -15,6 +16,7 @@ function renderOrderRow(order) {
             <td>${new Date(order.createdAt).toLocaleString()}</td>
             <td class="status-cell">
                 <a class="status-color-${order.status}">●</a> ${order.status}
+                ${canComplete ? `<button onclick="completeOrder(${order.orderId})" class="complete-order-btn-inline">Complete</button>` : ''}
                 ${canCancel ? `<button onclick="cancelOrder(${order.orderId})" class="cancel-order-btn-inline">Cancel</button>` : ''}
             </td>
             <td style="width: 50%; text-align: left">
@@ -161,6 +163,36 @@ window.cancelOrder = async function (orderId) {
     } catch (error) {
         console.error('Error:', error);
         alert('Network error while cancelling order');
+    }
+};
+
+window.completeOrder = async function (orderId) {
+    if (!confirm('Are you sure you want to complete this order?')) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`${DEFAULT_API_URL}/api/orders/${orderId}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                status: 'Completed'
+            })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            alert(`Order ${orderId} has been completed`);
+            await reloadVisibleOrders();
+        } else {
+            alert(`Failed to complete order: ${data.error}`);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Network error while completing order');
     }
 };
 
